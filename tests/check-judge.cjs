@@ -238,7 +238,7 @@ withPage(async ({ command, evaluate, events }) => {
   step('reduced motion: illustration shows its final state immediately');
 
   assert.ok(!events.some(event => event.method === 'Runtime.exceptionThrown'), 'no uncaught exceptions');
-  const external = events.filter(event => event.method === 'Network.requestWillBeSent' && /^https?:/.test(event.params.request.url) && !/^https?:\/\/127\.0\.0\.1/.test(event.params.request.url));
+  const external = where.strayRequests(events, base);
   assert.equal(external.length, 0);
   step('no uncaught exceptions and no external requests');
   await writeFile(path.join(where.logs('logs-judge'), 'check-judge-result.json'), JSON.stringify({ app: path.basename(app), when: new Date().toISOString(), steps: log }, null, 2));

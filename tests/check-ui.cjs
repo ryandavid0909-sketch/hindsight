@@ -320,7 +320,7 @@ withPage(async ({ command, evaluate, key, events }) => {
   step('widths 1366/768/390/360/320 without overflow; pair visible with video at 390×844');
 
   assert.ok(!events.some(event => event.method === 'Runtime.exceptionThrown'), 'no uncaught exceptions');
-  const external = events.filter(event => event.method === 'Network.requestWillBeSent' && /^https?:/.test(event.params.request.url) && !/^https?:\/\/127\.0\.0\.1/.test(event.params.request.url));
+  const external = where.strayRequests(events, base);
   assert.equal(external.length, 0);
   step('no uncaught exceptions and no external requests');
   assert.throws(() => parseCaptions('Wrong format'), /WebVTT/);

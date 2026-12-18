@@ -1,6 +1,6 @@
 # What was tested
 
-All browser tests drive headless Google Chrome through the DevTools protocol (`tests/browser.cjs`). They use the real page and the real file inputs, and every check is an explicit assertion. Results below are from 18 December 2026.
+All browser tests drive headless Google Chrome through the DevTools protocol (`tests/browser.cjs`). They use the real page and the real file inputs, and every check is an explicit assertion. Results below are from 18 December 2026. Each suite was run against a local file, a local HTTP server and the live GitHub Pages site (`APP_URL=https://ryandavid0909-sketch.github.io/second-look/ node tests/<suite>.cjs`), each time in a fresh browser profile.
 
 ## Detector
 | Check | Result |

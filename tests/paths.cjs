@@ -3,8 +3,12 @@
 const path = require('node:path');
 const os = require('node:os');
 const repo = path.basename(__dirname) === 'tests';
+// Network requests other than loading the page document itself (the page embeds everything it needs).
+const strayRequests = (events, page) => events.filter(e => e.method === 'Network.requestWillBeSent' && /^https?:/.test(e.params.request.url) &&
+  e.params.request.url.split('#')[0] !== page.split('#')[0]).map(e => e.params.request.url);
 module.exports = {
   repo,
+  strayRequests,
   samples: repo ? path.join(__dirname, '..', 'samples') : path.join(__dirname, 'clips'),
   fixtures: repo ? path.join(__dirname, 'fixtures') : path.join(__dirname, 'clips'),
   geometry: repo ? path.join(__dirname, '..', 'samples', 'geometry.webm') : path.join(__dirname, 'fresh', 'geometry.webm'),

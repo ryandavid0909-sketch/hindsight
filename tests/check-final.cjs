@@ -252,7 +252,7 @@ withPage(async ({ command, evaluate, key, events }) => {
   step('one main landmark, view titles, Forward focuses the lesson heading; cover shows the real slide while scanning');
 
   assert.ok(!events.some(e => e.method === 'Runtime.exceptionThrown'), 'no uncaught exceptions');
-  assert.equal(events.filter(e => e.method === 'Network.requestWillBeSent' && /^https?:/.test(e.params.request.url) && !/^https?:\/\/127\.0\.0\.1/.test(e.params.request.url)).length, 0);
+  assert.deepEqual(where.strayRequests(events, base), [], 'no request besides the page itself');
   step('no uncaught exceptions and no external requests');
   await mkdir(where.logs('logs-final'), { recursive: true });
   await writeFile(path.join(where.logs('logs-final'), 'check-final-result.json'), JSON.stringify({ app: path.basename(app), when: new Date().toISOString(), steps: log }, null, 2));
