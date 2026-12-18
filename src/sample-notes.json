@@ -1,0 +1,61 @@
+{
+  "_about": "Descriptions written by the sample author from the scripted drawing plan in record.cjs and the chart geometry in whiteboard.html. The app attaches a note to a detected mark only when their time intervals overlap; it never creates a mark from a note. \"label\" is the author's short name for the marked point, shown only when a detected mark overlaps that note in time.",
+  "transit": {
+    "slide": "Line chart titled Midday ridership with four labeled points, A to D, across time of day. The line rises from A to B, dips at C, then climbs to its highest value at D.",
+    "marks": [
+      {
+        "start": 1.03,
+        "end": 1.82,
+        "text": "Circle around point A, the lowest point, at the left end of the line.",
+        "label": "Point A"
+      },
+      {
+        "start": 2.17,
+        "end": 2.95,
+        "text": "Circle around point D, the highest point, at the right end of the line.",
+        "label": "Point D"
+      },
+      {
+        "start": 4.3,
+        "end": 5.12,
+        "text": "Underline beneath point B, the peak before the dip at C.",
+        "label": "Point B"
+      },
+      {
+        "start": 7.46,
+        "end": 8.52,
+        "text": "Circle around point C, the dip between B and D.",
+        "label": "Point C"
+      }
+    ]
+  },
+  "water": {
+    "slide": "Line chart titled Water levels over four weeks with four labeled points, A to D, by observation week. The line falls from A to B, rises to its highest value at C, then falls to its lowest value at D.",
+    "marks": [
+      {
+        "start": 1.23,
+        "end": 1.95,
+        "text": "Circle around point B, the second point, lower than A.",
+        "label": "Point B"
+      },
+      {
+        "start": 2.48,
+        "end": 3.3,
+        "text": "Circle around point A, the first point, at the left end of the line.",
+        "label": "Point A"
+      },
+      {
+        "start": 4.13,
+        "end": 5.26,
+        "text": "Underline beneath point D, the last and lowest point.",
+        "label": "Point D"
+      },
+      {
+        "start": 7.73,
+        "end": 8.59,
+        "text": "Circle around point C, the highest point.",
+        "label": "Point C"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+.DS_Store
+node_modules/
+*.log
+browser-profile-*/
+logs*/
+test-results*.json
+# External recordings used for local checks are not redistributed.
+external/

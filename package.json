@@ -1,0 +1,12 @@
+{
+  "name": "second-look",
+  "private": true,
+  "description": "Finds erased red pen marks in a short lesson recording and keeps a still of each, next to the caption. Runs in the browser.",
+  "scripts": {
+    "build": "python3 src/build.py",
+    "test:detector": "node tests/detector-probes.test.cjs",
+    "test:browser": "node tests/check-final.cjs && node tests/check-judge.cjs && node tests/check-ui.cjs && node tests/check-layout.cjs",
+    "test": "npm run test:detector && npm run test:browser"
+  },
+  "engines": { "node": ">=20" }
+}
