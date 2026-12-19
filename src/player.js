@@ -244,7 +244,7 @@ async function analyzeClip() {
         const first = document.createElement("canvas");
         first.width = decoder.videoWidth; first.height = decoder.videoHeight;
         first.getContext("2d").drawImage(decoder, 0, 0);
-        toBlobURL(first).then(url => document.dispatchEvent(new CustomEvent("secondlook:first", { detail: { url } }))).catch(() => {});
+        toBlobURL(first).then(url => document.dispatchEvent(new CustomEvent("hindsight:first", { detail: { url } }))).catch(() => {});
       }
       if (event) found.push(event);
       if (index % 6 === 0) {
@@ -299,7 +299,7 @@ async function analyzeClip() {
     if (hasCaptions() && !current.cues.some(cue => cue.start < decoder.duration && cue.end > 0)) summary += " The captions all fall outside this video’s length, so marks are listed by time.";
     say(summary);
     renderMarks();
-    document.dispatchEvent(new CustomEvent("secondlook:scanned", { detail: { marks: results, clean, duration: decoder.duration, example: current.example, cue: results[0] ? matchCue(results[0]).cue : null } }));
+    document.dispatchEvent(new CustomEvent("hindsight:scanned", { detail: { marks: results, clean, duration: decoder.duration, example: current.example, cue: results[0] ? matchCue(results[0]).cue : null } }));
     if (pendingStart && inApp()) startLesson();
     else pendingStart = false;
   } catch (error) {
@@ -358,7 +358,7 @@ function describe(event) {
   const place = region(event.box);
   const seconds = (event.end - event.start).toFixed(1);
   return { name: place[0].toUpperCase() + place.slice(1) + relative(event, place), text: `Red mark in the ${place} of the frame, visible for ${seconds} seconds.`, authored: false,
-    source: "Position and timing only. Second Look does not describe what the mark points to." };
+    source: "Position and timing only. Hindsight does not describe what the mark points to." };
 }
 
 // Every mark the teacher has already erased is listed, whatever the reading pace or speed. Later marks stay hidden until
@@ -404,7 +404,7 @@ function emptyState() {
     actions.push(["Choose another file", openUpload], ["Try the Midday ridership lesson", () => loadExample("transit")]);
   } else if (!results.length) {
     lines.push("<strong>No erased red marks were found.</strong>");
-    lines.push("Second Look looks for a red pen mark that appears on a still slide and then disappears. It can miss marks: a slide change during the mark, several marks at once, or red graphics that appear mid-slide can stop detection.");
+    lines.push("Hindsight looks for a red pen mark that appears on a still slide and then disappears. It can miss marks: a slide change during the mark, several marks at once, or red graphics that appear mid-slide can stop detection.");
     actions.push(["Try the Midday ridership lesson", () => loadExample("transit")]);
   } else {
     const { pending, outside } = groupsFor();
@@ -1162,7 +1162,7 @@ function showCover() {
 }
 function inApp() { return document.body.dataset.view === "app"; }
 function syncTitle() {
-  document.title = inApp() && clip ? `${byId("lesson-label").textContent} · Second Look` : "Second Look: see what your teacher circled and erased";
+  document.title = inApp() && clip ? `${byId("lesson-label").textContent} · Hindsight` : "Hindsight: see what your teacher circled and erased";
 }
 new MutationObserver(syncTitle).observe(document.body, { attributes: true, attributeFilter: ["data-view"] });
 addEventListener("popstate", () => {

@@ -1,4 +1,4 @@
-# How Second Look finds erased marks
+# How Hindsight finds erased marks
 
 Everything below runs in the browser tab that opened the page. The video, the captions and the saved frames never leave it.
 
@@ -22,7 +22,7 @@ A mark starts when enough unmasked red appears after at least two quiet samples.
 For each mark, the player seeks to the sample with the most red (the **peak**). It saves a full frame and a 4:3 crop around the mark's box. Marks are numbered in the order they were erased. At most 36 are kept.
 
 ## 6. Captions
-Captions are optional (WebVTT, or SRT converted in the browser). A mark is filed under the caption it overlaps longest in time. Ties go to the caption showing at the peak, then to the earlier caption. Overlapping in time does not prove that the mark illustrates those words. Point names like "Point A" appear only for the built-in samples, whose author wrote them. For uploads, Second Look says only where in the frame a mark was and when.
+Captions are optional (WebVTT, or SRT converted in the browser). A mark is filed under the caption it overlaps longest in time. Ties go to the caption showing at the peak, then to the earlier caption. Overlapping in time does not prove that the mark illustrates those words. Point names like "Point A" appear only for the built-in samples, whose author wrote them. For uploads, Hindsight says only where in the frame a mark was and when.
 
 ## 7. Playback
 By default the player pauses right after the last erase of each caption group (or after each mark when there are no captions). The student then sees the saved marks next to what was said. They can open any mark at full size, zoom in, step to the next mark, replay the moment, and return to the exact position. Turning off **Pause after marks are erased** lets the lesson play through.

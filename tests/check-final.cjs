@@ -237,17 +237,17 @@ withPage(async ({ command, evaluate, key, events }) => {
   // 7. Views: one main landmark per view, titles follow the view, Forward lands on the lesson heading; cover shows the real slide early.
   await open();
   assert.equal(await evaluate('[...document.querySelectorAll("main")].filter(m => m.offsetParent !== null || getComputedStyle(m).display !== "none").length'), 1);
-  assert.match(await evaluate('document.title'), /^Second Look/);
+  assert.match(await evaluate('document.title'), /^Hindsight/);
   await evaluate('document.querySelector(".cta [data-go=lesson]").click()');
   await until('document.body.dataset.view === "app"');
-  assert.equal(await evaluate('document.title'), 'Midday ridership · Second Look');
+  assert.equal(await evaluate('document.title'), 'Midday ridership · Hindsight');
   await evaluate('history.back()'); await until('document.body.dataset.view === "cover"');
   await evaluate('history.forward()'); await until('document.body.dataset.view === "app"');
   assert.equal(await evaluate('document.activeElement.id'), 'lesson-label');
-  await command('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__order = []; for (const n of ["secondlook:first", "secondlook:scanned"]) document.addEventListener(n, () => __order.push(n));' });
+  await command('Page.addScriptToEvaluateOnNewDocument', { source: 'window.__order = []; for (const n of ["hindsight:first", "hindsight:scanned"]) document.addEventListener(n, () => __order.push(n));' });
   await open();
-  await until('__order.includes("secondlook:scanned")', 30000);
-  assert.deepEqual(await evaluate('__order'), ['secondlook:first', 'secondlook:scanned'], 'the real slide is shown before the scan finishes');
+  await until('__order.includes("hindsight:scanned")', 30000);
+  assert.deepEqual(await evaluate('__order'), ['hindsight:first', 'hindsight:scanned'], 'the real slide is shown before the scan finishes');
   assert.match(await evaluate('document.getElementById("scene-note").textContent'), /real result/);
   step('one main landmark, view titles, Forward focuses the lesson heading; cover shows the real slide while scanning');
 

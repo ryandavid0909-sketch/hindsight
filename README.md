@@ -1,18 +1,18 @@
-# Second Look
+# Hindsight
 
-**Missed what your teacher circled?** Second Look finds the red pen marks a teacher drew and erased in a lesson recording. It keeps a still of each one, numbered in order, next to the caption that was on screen.
+**Missed what your teacher circled?** Hindsight finds the red pen marks a teacher drew and erased in a lesson recording. It keeps a still of each one, numbered in order, next to the caption that was on screen.
 
-**Live app: https://ryandavid0909-sketch.github.io/second-look/**
+**Live app: https://ryandavid0909-sketch.github.io/hindsight/**
 
-![Second Look paused on a lesson: the slide, the caption, and the two erased marks saved as numbered stills beside it](docs/screenshots/pause-desktop.png)
+![Hindsight paused on a lesson: the slide, the caption, and the two erased marks saved as numbered stills beside it](docs/screenshots/pause-desktop.png)
 
 ## The problem
 A student who follows a recorded lesson through captions reads while the teacher talks. The teacher says "compare this point with this one", circles two places on the slide, and wipes the circles away. By the time the student has finished the sentence and looks up, the explanation is gone. Hearing students catch it, because they can watch while they listen. Students reading captions, whether deaf, hard of hearing or reading in a second language, often can't.
 
-Second Look keeps those disappearing marks, so the student can look at them when they are ready.
+Hindsight keeps those disappearing marks, so the student can look at them when they are ready.
 
 ## Try it
-1. Open the [live app](https://ryandavid0909-sketch.github.io/second-look/) and press **Try the 14-second lesson**.
+1. Open the [live app](https://ryandavid0909-sketch.github.io/hindsight/) and press **Try the 14-second lesson**.
 2. The lesson pauses right after the teacher erases the first two circles. Both are saved under the caption that was showing.
 3. Select a saved mark to see it at full size on the slide. Use **Zoom**, **‹ ›** to compare it with the other mark, **Replay moment** to watch it being drawn, and **Back to 0:03.2** to return to where you were.
 4. Press **Continue**. The lesson pauses again after each later mark.
@@ -34,7 +34,7 @@ See [docs/TESTING.md](docs/TESTING.md) for every check and its result. In short:
 - **Synthetic detector probes** for logos, slide changes, pointers, short gaps and long holds.
 - **Layout and accessibility checks** at seven widths and 200% zoom, plus keyboard-only use. See [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
 
-Not tested: real classroom recordings, Safari, Firefox, screen readers, physical phones. No study has measured whether Second Look improves learning.
+Not tested: real classroom recordings, Safari, Firefox, screen readers, physical phones. No study has measured whether Hindsight improves learning.
 
 ## Limits
 - Short recordings (up to 60 s) of still slides, red pen only.

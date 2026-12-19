@@ -1,7 +1,7 @@
 // External-recording check through the real upload form, no captions. The recording itself is not included in the
 // repository (no redistribution rights); pass its path. Expectations were written down before this script existed,
 // from an earlier detector run: about 1.4–2.9 s the right rectangle is circled, about 3.5–4.9 s the left one.
-// Usage: node check-external.cjs /path/to/SecondLook-Excalidraw.mp4 [page.html]
+// Usage: node check-external.cjs /path/to/excalidraw-recording.mp4 [page.html]
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');

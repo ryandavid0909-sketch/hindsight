@@ -1,5 +1,5 @@
 {
-  "name": "second-look",
+  "name": "hindsight",
   "private": true,
   "description": "Finds erased red pen marks in a short lesson recording and keeps a still of each, next to the caption. Runs in the browser.",
   "scripts": {

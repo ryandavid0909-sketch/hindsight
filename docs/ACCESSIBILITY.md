@@ -1,6 +1,6 @@
 # Accessibility
 
-Second Look is meant for students who follow lessons through captions, including deaf and hard-of-hearing students, students reading in a second language, and anyone who reads more slowly than the teacher talks. The aim is to keep the teacher's visual explanation available after it has been erased. **No study has measured whether it improves learning.**
+Hindsight is meant for students who follow lessons through captions, including deaf and hard-of-hearing students, students reading in a second language, and anyone who reads more slowly than the teacher talks. The aim is to keep the teacher's visual explanation available after it has been erased. **No study has measured whether it improves learning.**
 
 ## What the interface does
 - Every control is a native button, link, input or select with a visible label or an accessible name. The page keeps one `<main>` landmark and one `<h1>` per view.

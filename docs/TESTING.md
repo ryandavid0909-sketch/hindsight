@@ -1,6 +1,6 @@
 # What was tested
 
-All browser tests drive headless Google Chrome through the DevTools protocol (`tests/browser.cjs`). They use the real page and the real file inputs, and every check is an explicit assertion. Results below are from 18 December 2026. Each suite was run against a local file, a local HTTP server and the live GitHub Pages site (`APP_URL=https://ryandavid0909-sketch.github.io/second-look/ node tests/<suite>.cjs`), each time in a fresh browser profile.
+All browser tests drive headless Google Chrome through the DevTools protocol (`tests/browser.cjs`). They use the real page and the real file inputs, and every check is an explicit assertion. Results below are from 18 December 2026. Each suite was run against a local file, a local HTTP server and the live GitHub Pages site (`APP_URL=https://ryandavid0909-sketch.github.io/hindsight/ node tests/<suite>.cjs`), each time in a fresh browser profile.
 
 ## Detector
 | Check | Result |
@@ -39,4 +39,4 @@ Every suite also asserts that no uncaught exception was thrown, and the network 
 - Safari, Firefox, Edge, mobile browsers on physical devices
 - Screen readers
 - Recordings longer than a few seconds at 1080p or 4K
-- Whether students learn more with Second Look; no study was run.
+- Whether students learn more with Hindsight; no study was run.

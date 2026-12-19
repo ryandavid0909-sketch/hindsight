@@ -1,5 +1,5 @@
 "use strict";
-// Second Look's pen-mark detector (see docs/HOW-IT-WORKS.md). Fed 10 samples a second at 200 px, it reports
+// Hindsight's pen-mark detector (see docs/HOW-IT-WORKS.md). Fed 10 samples a second at 200 px, it reports
 // red marks that appear and are then erased. Red present through the first three samples after the start or a
 // slide change is learned as part of the slide (for example a logo) and ignored. A slide change clears that
 // mask; red held longer than 10 s is learned too; red that keeps moving (a pointer) is rejected. A mark is filed

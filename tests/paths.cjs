@@ -17,7 +17,7 @@ module.exports = {
   // Caption parsing helpers used to compute test expectations: the older reference copy in the working folder.
   captionHelpers: repo ? path.join(__dirname, '..', 'src', 'detector.js') : path.join(__dirname, 'detector.js'),
   logs: name => {
-    const folder = repo ? path.join(os.tmpdir(), `second-look-${name}`) : path.join(__dirname, name);
+    const folder = repo ? path.join(os.tmpdir(), `hindsight-${name}`) : path.join(__dirname, name);
     require('node:fs').mkdirSync(folder, { recursive: true });
     return folder;
   }
